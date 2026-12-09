@@ -228,8 +228,9 @@ I am currently using the Java HTTP API.\n", reply.fragments[0].to_s
   end
 
   def test_in_spanish_greedy
-    skip
     reply = email(:email_spanish_greedy)
+    assert_equal 'El proposito de esta prueba es tenemos dos "el".', reply.fragments.first.to_s
+    assert reply.fragments[1].quoted?
   end
 
   def email(name)

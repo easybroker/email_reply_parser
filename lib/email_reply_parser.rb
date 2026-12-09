@@ -55,7 +55,8 @@ class EmailReplyParser
   # An Email instance represents a parsed body String.
   class Email
     MULTILINE_HEADER_REGEX_ENG = /^(?!On.*On\s.+?wrote:)(On\s(.+?)wrote:)$/m
-    MULTILINE_HEADER_REGEX_ESP = /^(El\s(.+?)escribió:)$/m
+    # A blank line ends the header, so a reply that starts with "El" isn't joined to it.
+    MULTILINE_HEADER_REGEX_ESP = /^(El\s((?:(?!\n\n).)+?)escribió:)$/m
 
     # Emails have an Array of Fragments.
     attr_reader :fragments
